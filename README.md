@@ -12,8 +12,7 @@ Press **F5** for the whole line. You control when playback pauses.
   </picture>
 </p>
 
-The script highlights *dawn* without changing the subtitle font or size.
-**Esc** dismisses the translation. [View the word lookup screenshot](docs/word.jpg)
+The subtitle keeps its font and size. **Esc** closes the translation. [Word lookup screenshot](docs/word.jpg)
 
 Requires mpv and curl. Tested with mpv 0.42 on Windows x64. The default target
 language is Russian. You can change it in the settings file.
