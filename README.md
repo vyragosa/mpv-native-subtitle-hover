@@ -1,10 +1,19 @@
 # Native Subtitle Hover
 
-Hover over a word in mpv's subtitles to see its translation. Press **F5** to
-translate the whole line. The script highlights words on top of the original
-subtitles and keeps your font, size and styling. You control when playback pauses.
+Press **Ctrl+I** and hover over a word in mpv's subtitles to see its translation.
+Press **F5** for the whole line. You control when playback pauses.
 
 **[Download ZIP](https://github.com/vyragosa/mpv-native-subtitle-hover/releases/latest/download/mpv-native-subtitle-hover.zip)** · [Settings](script-opts/native-subtitle-hover.conf) · [Key bindings](input.conf.example)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/word.jpg">
+    <img src="docs/hover.gif" width="800" alt="Hovering over dawn highlights the word and shows its Russian meanings. F5 translates the sentence above the original.">
+  </picture>
+</p>
+
+The script highlights *dawn* without changing the subtitle font or size.
+**Esc** dismisses the translation. [View the word lookup screenshot](docs/word.jpg)
 
 Requires mpv and curl. Tested with mpv 0.42 on Windows x64. The default target
 language is Russian. You can change it in the settings file.
@@ -30,6 +39,10 @@ language is Russian. You can change it in the settings file.
 | Ctrl+F5 / Ctrl+Shift+F5 | Select the next or previous word. |
 | Esc | Dismiss the translation. |
 | F8 | Show shortcut help in Russian. |
+
+<p align="center">
+  <img src="docs/line.jpg" width="800" alt="F5 displays the Russian translation above the English subtitle “The lake was perfectly still.”">
+</p>
 
 If the player controls cover the last line, try `sub-margin-y=90` in `mpv.conf`.
 With heavily styled ASS subtitles, the highlight may be slightly out of position.
