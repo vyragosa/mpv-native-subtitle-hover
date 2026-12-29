@@ -1,63 +1,65 @@
 # Native Subtitle Hover
 
-Наведите курсор на слово в субтитрах mpv, чтобы увидеть перевод. Для перевода
-всей реплики нажмите **F5**. Пауза остаётся под вашим управлением.
+Hover over a word in mpv's subtitles to see its translation. Press **F5** to
+translate the whole line. The script highlights words on top of the original
+subtitles and keeps your font, size and styling. You control when playback pauses.
 
-**[Скачать ZIP](https://github.com/vyragosa/mpv-native-subtitle-hover/releases/latest/download/mpv-native-subtitle-hover.zip)** · [Настройки](script-opts/native-subtitle-hover.conf) · [Пример клавиш](input.conf.example)
+**[Download ZIP](https://github.com/vyragosa/mpv-native-subtitle-hover/releases/latest/download/mpv-native-subtitle-hover.zip)** · [Settings](script-opts/native-subtitle-hover.conf) · [Key bindings](input.conf.example)
 
-Скрипт подсвечивает выбранное слово поверх штатных субтитров. Можно оставить
-включёнными привычные шрифт, масштаб и оформление. Для работы достаточно
-mpv и curl. Проверено с mpv 0.42 на Windows x64.
+Requires mpv and curl. Tested with mpv 0.42 on Windows x64. The default target
+language is Russian. You can change it in the settings file.
 
-## Установка
+## Install
 
-1. Распакуйте архив. В Windows откройте `%APPDATA%\mpv`. Для переносной
-   установки используйте существующую папку `portable_config` рядом с `mpv.exe`.
-2. Положите [native-subtitle-hover.lua](scripts/native-subtitle-hover.lua) в
-   `scripts`. При необходимости создайте папку. Для изменения настроек
-   скопируйте [native-subtitle-hover.conf](script-opts/native-subtitle-hover.conf)
-   в `script-opts`.
-3. Добавьте нужные строки из [input.conf.example](input.conf.example) в
-   `input.conf`. Если файла ещё нет, скопируйте пример под этим именем.
-   Проверьте, не заняты ли эти сочетания другими командами.
-4. Перезапустите mpv, откройте видео с текстовыми субтитрами и нажмите **Ctrl+I**.
+1. Extract the ZIP. Open `%APPDATA%\mpv` on Windows. For a portable installation,
+   use the existing `portable_config` directory next to `mpv.exe`.
+2. Copy [native-subtitle-hover.lua](scripts/native-subtitle-hover.lua) into
+   `scripts`. Create the folder if necessary. To customize the script, copy
+   [native-subtitle-hover.conf](script-opts/native-subtitle-hover.conf) into `script-opts`.
+3. Merge the bindings you want from [input.conf.example](input.conf.example)
+   into `input.conf`. If you have no bindings yet, copy the example as `input.conf`.
+   Check for shortcuts already in use.
+4. Restart mpv, open a video with text subtitles and press **Ctrl+I**.
 
-| Действие | Клавиша из примера |
+## Controls
+
+| Key | Action |
 |---|---|
-| Включить или выключить перевод | Ctrl+I или Ctrl+Ш |
-| Перевести видимую реплику, скрыть результат или повторить запрос после ошибки | F5 |
-| Выбрать следующее или предыдущее слово | Ctrl+F5 или Ctrl+Shift+F5 |
-| Убрать подсказку | Esc |
-| Показать клавиши | F8 |
+| Ctrl+I | Toggle word lookup. The example also supports the Russian keyboard layout. |
+| F5 | Translate the visible line, dismiss the result or retry a failed request. |
+| Ctrl+F5 / Ctrl+Shift+F5 | Select the next or previous word. |
+| Esc | Dismiss the translation. |
+| F8 | Show shortcut help in Russian. |
 
-Если панель управления закрывает нижнюю строку, попробуйте `sub-margin-y=90`
-в `mpv.conf`. На стилизованных ASS координаты слова могут отличаться от
-подсветки. У графических PGS и VobSub нет доступного скрипту текста.
+If the player controls cover the last line, try `sub-margin-y=90` in `mpv.conf`.
+With heavily styled ASS subtitles, the highlight may be slightly out of position.
+Image subtitles such as PGS and VobSub provide no text for the script to translate.
 
-## Как работает перевод
+## Translation and privacy
 
-По умолчанию перевод выключен. При наведении дольше 180 мс скрипт отправляет
-в Google Translate только выбранное слово. По **F5** отправляется вся видимая
-реплика. Для работы нужен интернет. Если запрос задержится, появится «⋯».
-Смена текста под неподвижным курсором новый запрос не запускает.
+Word lookup starts off. Once enabled, holding the pointer over a word for
+180 ms sends just that word to Google Translate. **F5** sends the entire
+visible line. Translation requires internet access. A delayed request shows
+**⋯**. New subtitles passing under a stationary pointer trigger no requests.
 
-Для английских слов плагин учитывает предыдущее слово локально. Например,
-для `the train` выше в списке будет «поезд», для `we train` — «тренироваться»,
-если словарь вернул оба значения. До 512 ответов хранятся в памяти процесса.
+For English, the script uses the previous word locally to rank dictionary
+matches. For example, it favors the noun in *the train* and the verb in
+*we train* when the dictionary returns both. It caches up to 512 responses
+in memory until you close mpv.
 
-В [файле настроек](script-opts/native-subtitle-hover.conf) можно поменять
-`target_lang=ru`, `source_lang=auto`, задержку `debounce=0.18` в секундах
-и цвет подсветки. Клавиши в подсказке скрыты по умолчанию. Параметр
-`show_shortcuts=yes` предназначен для полного профиля с закладками.
+In [settings](script-opts/native-subtitle-hover.conf), change `target_lang=ru`,
+`source_lang=auto`, the hover delay in seconds (`debounce=0.18`) or the
+highlight color. Shortcut hints are hidden by default. Use `show_shortcuts=yes`
+only with the full profile that includes bookmarks.
 
-## Дополнения
+## Related projects
 
-- [uosc Bookmarks](https://github.com/vyragosa/mpv-uosc-bookmarks) сохраняет
-  показанный перевод вместе с репликой и временем по **F6**.
-- [Профиль mpv для Windows](https://github.com/vyragosa/mpv-config) содержит
-  оба скрипта и адаптацию [mpvacious](https://github.com/Ajatt-Tools/mpvacious)
-  для карточек Anki. В этом профиле перевод уже подключён.
+- [uosc Bookmarks](https://github.com/vyragosa/mpv-uosc-bookmarks) saves the
+  translation, subtitle text and timestamp when you press **F6**.
+- The [mpv profile for Windows](https://github.com/vyragosa/mpv-config) includes
+  both plugins and an adaptation of [mpvacious](https://github.com/Ajatt-Tools/mpvacious)
+  for Anki flashcards. Translation is already configured there.
 
-Для удаления уберите скрипт, его файл настроек и добавленные строки клавиш.
+To uninstall, remove the script, its settings file and the bindings you added.
 
 [MIT](LICENSE) · vyragosa
