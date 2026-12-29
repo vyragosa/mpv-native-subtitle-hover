@@ -1,0 +1,8 @@
+CTRL+i script-message native-hover-toggle
+F5 script-message native-hover-line
+CTRL+F5 script-message native-hover-word next
+CTRL+Shift+F5 script-message native-hover-word previous
+CTRL+I script-message native-hover-toggle
+CTRL+ш script-message native-hover-toggle
+CTRL+Ш script-message native-hover-toggle
+F8 show-text "Ctrl+I   Перевод     ·     F5   Реплика\nCtrl+F5 / Ctrl+Shift+F5   Выбор слова\nEsc   Скрыть подсказку" 3500
