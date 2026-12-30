@@ -1,7 +1,7 @@
 # Native Subtitle Hover
 
 Press **Ctrl+I** and hover over a word in mpv's subtitles to see its translation.
-Press **F5** for the whole line. You control when playback pauses.
+Press **F5** for the whole line or **Alt+I** to toggle pause on hover.
 
 **[Download ZIP](https://github.com/vyragosa/mpv-native-subtitle-hover/releases/latest/download/mpv-native-subtitle-hover.zip)** · [Settings](script-opts/native-subtitle-hover.conf) · [Key bindings](input.conf.example)
 
@@ -34,6 +34,7 @@ language is Russian. You can change it in the settings file.
 | Key | Action |
 |---|---|
 | Ctrl+I | Toggle word lookup. The example also supports the Russian keyboard layout. |
+| Alt+I | Toggle pause on hover for this session. Off by default. |
 | F5 | Translate the visible line, dismiss the result or retry a failed request. |
 | Ctrl+F5 / Ctrl+Shift+F5 | Select the next or previous word. |
 | Esc | Dismiss the translation. |
@@ -46,6 +47,21 @@ language is Russian. You can change it in the settings file.
 If the player controls cover the last line, try `sub-margin-y=90` in `mpv.conf`.
 With heavily styled ASS subtitles, the highlight may be slightly out of position.
 Image subtitles such as PGS and VobSub provide no text for the script to translate.
+
+## Pause on hover
+
+Press **Ctrl+I** to enable lookup, then **Alt+I**. Move the pointer onto a
+subtitle to pause immediately. You can move between words without restarting
+playback. Move off the subtitle to resume.
+
+If you paused the video yourself, it stays paused. If you press **Space** to
+resume while reading, the script waits until you leave and return before
+pausing again. Keyboard lookup alone never pauses the video.
+
+Press **Alt+I** again to turn this off. To start each session with the option
+on, set `pause_on_hover=yes` in [settings](script-opts/native-subtitle-hover.conf).
+When upgrading, replace the Lua script and merge the new `ALT+` bindings from
+[input.conf.example](input.conf.example) into `input.conf`.
 
 ## Translation and privacy
 
