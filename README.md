@@ -12,10 +12,12 @@ Press **F5** for the whole line or **Alt+I** to toggle pause on hover.
   </picture>
 </p>
 
-The subtitle keeps its font and size. **Esc** closes the translation. [Word lookup screenshot](docs/word.jpg)
+Subtitles keep their position, font and size. **Esc** closes the translation. [Word lookup screenshot](docs/word.jpg)
 
 Requires mpv and curl. Tested with mpv 0.42 on Windows x64. The default target
-language is Russian. You can change it in the settings file.
+language is Russian. With lookup enabled, the script sends individual words
+from visible subtitles to Google Translate. [Use on-demand lookup](#translation-and-privacy)
+to send only the words you select.
 
 ## Install
 
@@ -65,20 +67,28 @@ When upgrading, replace the Lua script and merge the new `ALT+` bindings from
 
 ## Translation and privacy
 
-Word lookup starts off. Once enabled, holding the pointer over a word for
-180 ms sends just that word to Google Translate. **F5** sends the entire
-visible line. Translation requires internet access. A delayed request shows
-**⋯**. New subtitles passing under a stationary pointer trigger no requests.
+Lookup starts off. Press **Ctrl+I** to start fetching translations of individual
+words as each subtitle appears. Each request sends one word to Google Translate.
+Only **F5** sends the complete line. Turn lookup off to cancel pending requests.
+
+Hover over a word to see a cached translation immediately. If the word is
+already loading, the script uses the existing request. A **⋯** appears on
+slower connections. A new line under a stationary pointer can load translations
+without selecting a word or pausing playback.
+
+In [settings](script-opts/native-subtitle-hover.conf), set `prefetch=no` to
+send only the words you select. This restores the 180 ms hover delay
+(`debounce=0.18`). To limit background requests, set `prefetch_concurrency`
+to a value from 1 to 3. The default is 3. A selected word or **F5** takes priority.
 
 For English, the script uses the previous word locally to rank dictionary
 matches. For example, it favors the noun in *the train* and the verb in
 *we train* when the dictionary returns both. It caches up to 512 responses
 in memory until you close mpv.
 
-In [settings](script-opts/native-subtitle-hover.conf), change `target_lang=ru`,
-`source_lang=auto`, the hover delay in seconds (`debounce=0.18`) or the
-highlight color. Shortcut hints are hidden by default. Use `show_shortcuts=yes`
-only with the full profile that includes bookmarks.
+Use `target_lang=ru` and `source_lang=auto` to configure the languages.
+You can also change the highlight color. Shortcut hints are hidden by default.
+Use `show_shortcuts=yes` only with the full profile that includes bookmarks.
 
 ## Related projects
 
